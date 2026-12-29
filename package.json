@@ -1,0 +1,19 @@
+{
+  "name": "tiktok-ai-vtuber",
+  "version": "1.0.0",
+  "description": "AI-powered 3D Anime VTuber studio for TikTok Live with Nepali chat & voice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.7.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "msedge-tts": "^2.1.1",
+    "three": "^0.188.0",
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.23.4"
+  }
+}

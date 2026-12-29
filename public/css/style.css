@@ -822,11 +822,11 @@ input[type="range"] {
   }
   .studio-shell {
     grid-template-columns: 1fr;
-    grid-template-rows: 54dvh 46dvh;
+    grid-template-rows: 58dvh 42dvh;
     height: 100dvh;
   }
   .studio-dock {
-    height: 46dvh;
+    height: 42dvh;
     border-left: none;
     border-top: 1px solid var(--border-subtle);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -849,17 +849,18 @@ input[type="range"] {
     display: none;
   }
   .stage-toolbar {
-    bottom: 8px;
+    bottom: 6px;
     padding: 4px 6px;
+    gap: 4px;
   }
   .tool-btn, .tool-select {
-    padding: 6px 9px;
-    font-size: 11.5px;
+    padding: 5px 8px;
+    font-size: 11px;
   }
   .caption-overlay {
-    bottom: 54px;
-    width: calc(100% - 20px);
-    padding: 8px 12px;
+    bottom: 48px;
+    width: calc(100% - 16px);
+    padding: 7px 11px;
   }
   .caption-text {
     font-size: 13.5px;

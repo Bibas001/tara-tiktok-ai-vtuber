@@ -301,8 +301,18 @@
       <!-- TAB: GO LIVE -->
       <section class="tab-panel" id="tab-golive">
         <div class="panel-section">
-          <h2>OBS / TikTok LIVE Studio URLs</h2>
-          <p class="helper-text">Add one of these URLs as a <strong>Browser Source</strong> (1080×1920 for vertical TikTok Live).</p>
+          <h2>Go Live on iPhone (No PC Needed)</h2>
+          <ol class="guide-steps">
+            <li>Open the <strong>Live</strong> tab, type your TikTok <code>@username</code>, and tap <strong>Connect</strong> while you are LIVE.</li>
+            <li>Tap anywhere once on Tara to enable <strong>Nepali voice</strong>, then tap <strong>OBS Mode</strong> so Tara fills your whole screen cleanly.</li>
+            <li>Broadcast your iPhone screen using <strong>TikTok LIVE (Mobile Gaming / Screen Share)</strong> or the free <strong>PRISM Live Studio</strong> app from the App Store.</li>
+            <li><em>Optional:</em> Add a real <strong>Gemini API Key</strong> in the <strong>AI &amp; Voice</strong> tab for smarter replies (free Nepali Demo Mode already works!).</li>
+          </ol>
+        </div>
+
+        <div class="panel-section">
+          <h2>OBS / TikTok LIVE Studio URLs (Optional PC)</h2>
+          <p class="helper-text">Only if you later use a PC: add one of these URLs as a <strong>Browser Source</strong> (1080×1920).</p>
 
           <div class="url-card">
             <div class="url-card-label">9:16 Transparent Overlay</div>
@@ -327,17 +337,6 @@
               <button type="button" class="btn-secondary copy-btn" data-copy="obsUrlStudio">Copy</button>
             </div>
           </div>
-        </div>
-
-        <div class="panel-section">
-          <h2>How to Go Live on TikTok</h2>
-          <ol class="guide-steps">
-            <li>Run <code>npm start</code> on your PC and open this studio.</li>
-            <li>Paste your <strong>Gemini API Key</strong> in the AI &amp; Voice tab (or set <code>GEMINI_API_KEY</code> in <code>.env</code>).</li>
-            <li>Open <strong>OBS Studio</strong> → set canvas to <strong>1080×1920</strong> → add a <strong>Browser Source</strong> with the Transparent URL above.</li>
-            <li>Start your <strong>TikTok LIVE</strong> (or OBS Virtual Camera → TikTok LIVE Studio), then enter your <code>@username</code> in the <strong>Live</strong> tab and click <strong>Connect</strong>.</li>
-          </ol>
-          <p class="helper-text">Tip: Enable <strong>Control audio via OBS</strong> on the Browser Source so viewers hear Tara's Nepali voice clearly.</p>
         </div>
       </section>
     </aside>

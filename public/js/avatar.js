@@ -665,9 +665,9 @@ export class AvatarStage {
     // Cheek Blush Planes
     this.taraBlush = [];
     for (const side of [-1, 1]) {
-      const blush = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.042), this.taraMats.blush);
-      blush.position.set(side * 0.092, 0.094, 0.132);
-      blush.rotation.y = side * 0.42;
+      const blush = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.038), this.taraMats.blush);
+      blush.position.set(side * 0.088, 0.095, 0.139);
+      blush.rotation.y = side * 0.36;
       blush.rotation.x = 0.05;
       headPivot.add(blush);
       this.taraBlush.push(blush);
@@ -678,12 +678,12 @@ export class AvatarStage {
     this.taraBrows = [];
     for (const side of [-1, 1]) {
       const eyeGroup = new THREE.Group();
-      eyeGroup.position.set(side * 0.068, 0.135, 0.134);
-      eyeGroup.rotation.y = side * 0.24;
+      eyeGroup.position.set(side * 0.064, 0.136, 0.145);
+      eyeGroup.rotation.y = side * 0.22;
 
       // Slightly curved eye plane
       const eyePlane = new THREE.Mesh(new THREE.CircleGeometry(0.041, 24), this.taraMats.eye);
-      eyePlane.scale.set(0.92, 1.04, 1);
+      eyePlane.scale.set(0.94, 1.05, 1);
       eyeGroup.add(eyePlane);
 
       // Thick curved anime upper eyelash
@@ -691,14 +691,14 @@ export class AvatarStage {
         new THREE.TorusGeometry(0.041, 0.0055, 8, 24, Math.PI * 0.92),
         this.taraMats.lash
       );
-      lash.position.set(0, 0.004, 0.004);
+      lash.position.set(0, 0.005, 0.004);
       lash.rotation.z = 0.12;
-      lash.scale.set(1.02, 1.04, 0.6);
+      lash.scale.set(1.03, 1.06, 0.6);
       eyeGroup.add(lash);
 
       // Eyelid shutter (for blinking)
-      const eyelid = new THREE.Mesh(new THREE.PlaneGeometry(0.092, 0.092), this.taraMats.skin);
-      eyelid.position.set(0, 0.046, 0.006);
+      const eyelid = new THREE.Mesh(new THREE.PlaneGeometry(0.094, 0.094), this.taraMats.skin);
+      eyelid.position.set(0, 0.047, 0.006);
       eyelid.scale.set(1, 0.01, 1);
       eyeGroup.add(eyelid);
 
@@ -717,21 +717,21 @@ export class AvatarStage {
       // Expressive eyebrow
       const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.0042, 0.042, 4, 8), this.taraMats.brow);
       brow.rotation.z = Math.PI / 2 - side * 0.08;
-      brow.position.set(side * 0.068, 0.194, 0.136);
-      brow.rotation.y = side * 0.22;
+      brow.position.set(side * 0.064, 0.194, 0.146);
+      brow.rotation.y = side * 0.20;
       headPivot.add(brow);
       this.taraBrows.push({ mesh: brow, side, baseY: 0.194 });
     }
 
     // --- Articulated Anime Mouth ---
     const mouthGroup = new THREE.Group();
-    mouthGroup.position.set(0, 0.062, 0.149);
+    mouthGroup.position.set(0, 0.062, 0.154);
     headPivot.add(mouthGroup);
     this.taraMouth = mouthGroup;
 
     // Smile line (shown when closed / gentle smile)
     const smileLine = new THREE.Mesh(
-      new THREE.TorusGeometry(0.022, 0.0028, 6, 18, Math.PI * 0.85),
+      new THREE.TorusGeometry(0.021, 0.0028, 6, 18, Math.PI * 0.85),
       this.taraMats.lash
     );
     smileLine.rotation.z = Math.PI + 0.24;
@@ -740,11 +740,11 @@ export class AvatarStage {
 
     // Open mouth interior (scales smoothly with real-time TTS volume!)
     const mouthOpen = new THREE.Group();
-    const mouthCavity = new THREE.Mesh(new THREE.CircleGeometry(0.024, 18), this.taraMats.mouthInner);
+    const mouthCavity = new THREE.Mesh(new THREE.CircleGeometry(0.023, 18), this.taraMats.mouthInner);
     mouthCavity.scale.set(1.0, 0.72, 1);
     mouthOpen.add(mouthCavity);
 
-    const tongue = new THREE.Mesh(new THREE.CircleGeometry(0.015, 14), this.taraMats.tongue);
+    const tongue = new THREE.Mesh(new THREE.CircleGeometry(0.014, 14), this.taraMats.tongue);
     tongue.position.set(0, -0.007, 0.001);
     tongue.scale.set(1.05, 0.72, 1);
     mouthOpen.add(tongue);
@@ -758,35 +758,46 @@ export class AvatarStage {
     const hairGroup = new THREE.Group();
     headPivot.add(hairGroup);
 
-    // Main hair cap
+    // Main top hair cap (tilted back so the front hairline stays cleanly above the eyebrows!)
     const cap = new THREE.Mesh(
-      new THREE.SphereGeometry(0.184, 34, 26, 0, Math.PI * 2, 0, Math.PI * 0.62),
+      new THREE.SphereGeometry(0.186, 34, 26, 0, Math.PI * 2, 0, Math.PI * 0.44),
       this.taraMats.hair
     );
-    cap.scale.set(1.02, 1.07, 1.03);
-    cap.position.set(0, 0.156, -0.014);
+    cap.scale.set(1.03, 1.06, 1.04);
+    cap.position.set(0, 0.165, -0.018);
+    cap.rotation.x = -0.34;
     hairGroup.add(cap);
+
+    // Back skull shell so there are no gaps behind the ears
+    const backCap = new THREE.Mesh(
+      new THREE.SphereGeometry(0.184, 28, 22, Math.PI * 0.15, Math.PI * 1.7, Math.PI * 0.32, Math.PI * 0.42),
+      this.taraMats.hair
+    );
+    backCap.rotation.y = Math.PI / 2;
+    backCap.scale.set(1.02, 1.04, 1.02);
+    backCap.position.set(0, 0.15, -0.025);
+    hairGroup.add(backCap);
 
     // Soft anime angel-ring hair highlight band
     const sheen = new THREE.Mesh(
-      new THREE.TorusGeometry(0.152, 0.012, 8, 36, Math.PI * 0.85),
+      new THREE.TorusGeometry(0.145, 0.011, 8, 36, Math.PI * 0.8),
       this.taraMats.hairHighlight
     );
-    sheen.rotation.x = Math.PI / 2 - 0.35;
-    sheen.rotation.z = 0.24;
-    sheen.position.set(0, 0.248, 0.025);
+    sheen.rotation.x = Math.PI / 2 - 0.55;
+    sheen.rotation.z = 0.28;
+    sheen.position.set(0, 0.282, 0.042);
     hairGroup.add(sheen);
 
-    // Front parted bangs (5 sculpted tapered strands framing the eyes)
+    // Front parted bangs (short tapered strands resting above the eyebrows!)
     const bangSpecs = [
-      { x: -0.095, y: 0.205, z: 0.155, rz: 0.22, rx: 0.14, sx: 0.62, sy: 1.08 },
-      { x: -0.044, y: 0.222, z: 0.166, rz: 0.09, rx: 0.12, sx: 0.56, sy: 0.96 },
-      { x: 0.004, y: 0.226, z: 0.169, rz: -0.03, rx: 0.10, sx: 0.44, sy: 0.84 },
-      { x: 0.052, y: 0.222, z: 0.166, rz: -0.1, rx: 0.12, sx: 0.56, sy: 0.94 },
-      { x: 0.1, y: 0.202, z: 0.154, rz: -0.24, rx: 0.14, sx: 0.62, sy: 1.08 }
+      { x: -0.108, y: 0.236, z: 0.145, rz: 0.26, rx: -0.22, sx: 0.65, sy: 1.08, h: 0.115 },
+      { x: -0.052, y: 0.258, z: 0.162, rz: 0.12, rx: -0.22, sx: 0.58, sy: 0.94, h: 0.095 },
+      { x: 0.002,  y: 0.266, z: 0.166, rz: -0.04, rx: -0.20, sx: 0.44, sy: 0.85, h: 0.088 },
+      { x: 0.054,  y: 0.258, z: 0.162, rz: -0.12, rx: -0.22, sx: 0.58, sy: 0.94, h: 0.095 },
+      { x: 0.11,   y: 0.236, z: 0.145, rz: -0.26, rx: -0.22, sx: 0.65, sy: 1.08, h: 0.115 }
     ];
     for (const b of bangSpecs) {
-      const strand = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.13, 10), this.taraMats.hair);
+      const strand = new THREE.Mesh(new THREE.ConeGeometry(0.044, b.h, 10), this.taraMats.hair);
       strand.rotation.x = Math.PI + b.rx;
       strand.rotation.z = b.rz;
       strand.scale.set(b.sx, b.sy, 0.32);
@@ -796,14 +807,14 @@ export class AvatarStage {
 
     // Side framing locks (with subtle spring sway!)
     this.taraSideHair = new THREE.Group();
-    this.taraSideHair.position.set(0, 0.18, 0.075);
+    this.taraSideHair.position.set(0, 0.18, 0.068);
     hairGroup.add(this.taraSideHair);
     for (const side of [-1, 1]) {
-      const lock = new THREE.Mesh(new THREE.ConeGeometry(0.046, 0.30, 12), this.taraMats.hair);
+      const lock = new THREE.Mesh(new THREE.ConeGeometry(0.044, 0.29, 12), this.taraMats.hair);
       lock.rotation.x = Math.PI + 0.05;
-      lock.rotation.z = side * 0.06;
+      lock.rotation.z = side * 0.08;
       lock.scale.set(0.75, 1.0, 0.5);
-      lock.position.set(side * 0.152, -0.11, 0.015);
+      lock.position.set(side * 0.156, -0.105, 0.015);
       this.taraSideHair.add(lock);
     }
 
@@ -847,8 +858,8 @@ export class AvatarStage {
       new THREE.ExtrudeGeometry(createStarShape(0.036, 0.015), { depth: 0.01, bevelEnabled: false }),
       this.taraMats.gold
     );
-    hairpin.position.set(0.115, 0.255, 0.125);
-    hairpin.rotation.y = 0.42;
+    hairpin.position.set(0.118, 0.258, 0.145);
+    hairpin.rotation.y = 0.44;
     hairpin.rotation.z = -0.25;
     this.taraAccessories.add(hairpin);
 
@@ -937,15 +948,16 @@ export class AvatarStage {
 
   setFraming(mode) {
     this.frameMode = mode;
+    const isPortrait = this.camera.aspect < 1.05;
     if (mode === 'closeup') {
-      this.camPosGoal.set(0, 1.48, 1.02);
-      this.camLookGoal.set(0, 1.43, 0);
+      this.camPosGoal.set(0, 1.48, isPortrait ? 1.52 : 1.18);
+      this.camLookGoal.set(0, 1.41, 0);
     } else if (mode === 'full') {
-      this.camPosGoal.set(0, 1.05, 3.35);
-      this.camLookGoal.set(0, 0.92, 0);
+      this.camPosGoal.set(0, 1.05, isPortrait ? 3.85 : 3.35);
+      this.camLookGoal.set(0, 0.90, 0);
     } else {
-      this.camPosGoal.set(0, 1.40, 1.62);
-      this.camLookGoal.set(0, 1.32, 0);
+      this.camPosGoal.set(0, 1.40, isPortrait ? 2.15 : 1.72);
+      this.camLookGoal.set(0, 1.28, 0);
     }
   }
 
@@ -1065,6 +1077,7 @@ export class AvatarStage {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.frameMode) this.setFraming(this.frameMode);
   }
 
   _updateBlink(dt) {

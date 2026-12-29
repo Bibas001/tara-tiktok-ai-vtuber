@@ -62,7 +62,9 @@ const MAX_RECENT = 60;
 let queueRunning = false;
 
 function getEffectiveGeminiKey() {
-  return (sessionGeminiKey || process.env.GEMINI_API_KEY || '').trim();
+  const raw = (sessionGeminiKey || process.env.GEMINI_API_KEY || '').trim();
+  if (/^(none|skip|demo|test|na|n\/a|null|empty|-)$/i.test(raw)) return '';
+  return raw;
 }
 
 function getPublicState() {
